@@ -1,0 +1,167 @@
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #1d2433;
+  background:
+    radial-gradient(circle at top, rgba(255, 214, 153, 0.75), transparent 35%),
+    linear-gradient(180deg, #f8f4ea 0%, #e8eef7 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 2rem 1.5rem 3rem;
+  display: grid;
+  place-items: center;
+  gap: 1.5rem;
+}
+
+.hero,
+.workspace {
+  width: min(100%, 42rem);
+}
+
+.hero h1 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 0.95;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: #9a5d17;
+}
+
+.intro {
+  margin: 0;
+  max-width: 36rem;
+  color: #465067;
+}
+
+.workspace {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(70, 80, 103, 0.12);
+  border-radius: 28px;
+  padding: 1.25rem;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 60px rgba(50, 62, 92, 0.14);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.difficulty-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #465067;
+}
+
+.difficulty-picker select {
+  border: 1px solid rgba(70, 80, 103, 0.2);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0;
+  border: 3px solid #1d2433;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1d2433;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(29, 36, 51, 0.18);
+  background: rgba(255, 250, 242, 0.97);
+  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: #152033;
+}
+
+.cell:focus {
+  outline: none;
+  background: #fff1cf;
+}
+
+.cell-right {
+  border-right: 3px solid #1d2433;
+}
+
+.cell-bottom {
+  border-bottom: 3px solid #1d2433;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.controls button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.2rem;
+  background: #1d2433;
+  color: white;
+  cursor: pointer;
+}
+
+.controls .ghost {
+  background: #dbe3f1;
+  color: #1d2433;
+}
+
+.status {
+  margin: 1rem 0 0;
+  color: #465067;
+  min-height: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding-inline: 1rem;
+  }
+
+  .workspace {
+    padding: 0.9rem;
+  }
+
+  .toolbar {
+    justify-content: stretch;
+  }
+
+  .difficulty-picker {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
